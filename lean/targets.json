@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061410-F5DB-McCullochLeeDividingOrderSupremumAttainment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $k$, is there a finite nonsolvable group $G$ such that $\\rho_k(H)\\le\\rho_k(G)$ for every finite nonsolvable group $H$? Equivalently, does a finite nonsolvable group attain $\\epsilon_k$ for every $k\\ge 1$?",
+          "title": "McCulloch and Lee’s Question 6.1(4) on attaining the supremum of dividing-order proportions",
+          "value": "Attainment asks whether a single finite group realizes the sharp bound at each prescribed element-order divisor."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$，是否存在有限不可解群 $G$，使得每个有限不可解群 $H$ 都满足 $\\rho_k(H)\\le\\rho_k(G)$？等价地，是否对每个 $k\\ge 1$ 都有有限不可解群达到 $\\epsilon_k$？",
+          "title": "McCulloch 与 Lee 问题 6.1(4) 中整除阶比例的上确界能否达到",
+          "value": "上确界的可达性决定了每个给定的阶整除条件下，是否存在一个有限群实现最优比例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ryan McCulloch",
+          "Lee Tae Young"
+        ],
+        "locator": "§6, Question 6.1(4), first sentence, p. 29. The classification question is posed in §2, Question 2.4(3), p. 4.",
+        "path": "README.md",
+        "prior_credit": "McCulloch and Lee establish $\\epsilon_1^*=1/60$ and $\\epsilon_2^*=4/15$ in Proposition 2.5(4)–(5). The proof of Theorem 1.2 gives $\\epsilon_4^*=\\rho_4(S_5)=7/15$. Proposition 2.5(1) gives $\\epsilon_k^*=1$ whenever a finite nonsolvable group has exponent dividing $k$.",
+        "revision": "e0a30cda4c43f743b90ca521270c6a9e5f83992d",
+        "sha256": "43756cc99464e41a9bbc25d22a7698dbbff4f17285f5e2e90268a91e272989f5"
+      },
+      "state": "preparing",
+      "target_digest": "4d71c5038539d80bda9996c57d87f2ef50f9bdeee96a57d4e5281f74a68e7104"
+    }
+  }
 }
