@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $k$",
+      "id": "positive-integer-parameter",
+      "lean_fragment": "∀ k : ℕ, 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is there a finite nonsolvable group $G$",
+      "id": "existence-of-a-maximizing-group",
+      "lean_fragment": "∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every finite nonsolvable group $H$?",
+      "id": "all-finite-nonsolvable-competitors",
+      "lean_fragment": "∀ (H : Type) (groupH : Group H),\n          letI := groupH\n          Finite H → ¬ Group.IsSolvable H →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_k(G)=\\frac{\\bigl|\\{g\\in G\\colon o(g)\\mid k\\}\\bigr|}{|G|}.",
+      "id": "dividing-order-proportion",
+      "lean_fragment": "def mccullochLeeDividingOrderProportion (k : ℕ) (G : Type) [Group G] : ℝ :=\n  (Nat.card {g : G // orderOf g ∣ k} : ℝ) / (Nat.card G : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho_k(H)\\le\\rho_k(G)$",
+      "id": "direction-of-the-bound",
+      "lean_fragment": "mccullochLeeDividingOrderProportion k H ≤\n              mccullochLeeDividingOrderProportion k G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\epsilon_k=\\sup\\bigl\\{\\rho_k(H)\\mid H\\text{ is a finite nonsolvable group}\\bigr\\}.",
+      "id": "supremum-over-the-comparison-class",
+      "lean_fragment": "Finite H → ¬ Group.IsSolvable H →\n            mccullochLeeDividingOrderProportion k H ≤\n              mccullochLeeDividingOrderProportion k G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does a finite nonsolvable group attain $\\epsilon_k$ for every $k\\ge 1$?",
+      "id": "attainment-of-the-supremum",
+      "lean_fragment": "  ∀ k : ℕ, 0 < k →\n    ∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G ∧\n        ∀ (H : Type) (groupH : Group H),\n          letI := groupH\n          Finite H → ¬ Group.IsSolvable H →\n            mccullochLeeDividingOrderProportion k H ≤\n              mccullochLeeDividingOrderProportion k G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e0a30cda4c43f743b90ca521270c6a9e5f83992d",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts elements satisfying the order divisibility condition and asks for a maximizing finite nonsolvable group for every positive integer. The comparison expresses attainment of the supremum.",
+      "credit": "Ryan McCulloch and Lee Tae Young pose Question 6.1(4) in arXiv:2602.19340v2, page 29. Proposition 2.5 gives attained cases at one and two, with the latter using Berkovich’s theorem, and treats exponent divisibility. The proof of Theorem 1.2(1) gives attainment at four.",
+      "motivation": "For each positive order parameter, the ratios of elements with dividing order have a sharp bound over finite nonsolvable groups. The question asks whether a group realizes that bound.",
+      "statement": "For every positive integer $k$, is there a finite nonsolvable group $G$ such that $\\rho_k(H)\\le\\rho_k(G)$ for every finite nonsolvable group $H$? Equivalently, does a finite nonsolvable group attain $\\epsilon_k$ for every $k\\ge 1$?",
+      "title": "McCulloch and Lee’s Question 6.1(4) on attaining the supremum of dividing-order proportions"
+    },
+    "zh": {
+      "contribution": "形式化按元素阶整除条件计数。对每个正整数，要求存在一个有限不可解群，其比例至少与任一有限不可解群的比例一样大。",
+      "credit": "Ryan McCulloch 与 Lee Tae Young 在 arXiv:2602.19340v2 第 29 页第 6.1(4) 问提出此题。命题 2.5 给出一和二时的最大值及指数整除的情形，其中二时的结论援引 Berkovich 的定理。定理 1.2(1) 的证明给出四时的最大值。",
+      "motivation": "给定正整数后，有限不可解群中阶整除它的元素比例有一个上确界。原问题询问是否总有群达到该上确界。",
+      "statement": "对每个正整数 $k$，是否存在有限不可解群 $G$，使得每个有限不可解群 $H$ 都满足 $\\rho_k(H)\\le\\rho_k(G)$？等价地，是否对每个 $k\\ge 1$ 都有有限不可解群达到 $\\epsilon_k$？",
+      "title": "McCulloch 与 Lee 问题 6.1(4) 中整除阶比例的上确界能否达到"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061410-F5DB-McCullochLeeDividingOrderSupremumAttainment",
+  "review_scope": {
+    "boundary_cases": "The condition 0 < k retains k=1, for which Proposition 2.5(4) computes the attained value 1/60. Weak inequality allows ties.",
+    "correspondence": {
+      "conclusion": "For each positive integer a member of the class must attain a value at least as large as the value for every member.",
+      "correspondence": "The existence of the witness and its universal upper-bound property are equivalent to attainment of the supremum defined in the manuscript.",
+      "definitions": "Definition 2.1 on page 3 identifies the dividing-order ratio and takes its supremum and maximum over finite nonsolvable groups.",
+      "hypotheses": "The integer is positive, the maximizing group is finite and nonsolvable, and the comparison ranges over precisely the same class.",
+      "reviewer": "site-review-mJSKyFQkgkLL2IWZzFvZHhzgxmn1yAHZ1cjZMJ9bK1g",
+      "scope": "The target covers the first sentence of Question 6.1(4). Question 2.4(3) asks for the attainment locus, and the second sentence of 6.1(4) isolates the supremum-one case.",
+      "source_statement": "The first sentence of Question 6.1(4) on page 29 asks whether the maximum in Definition 2.1 exists for every positive integer."
+    },
+    "dependencies": "The Lean source imports Mathlib for group solvability, order, cardinality and real arithmetic. The target uses those definitions directly.",
+    "domains": "Both group variables range over carriers with explicitly chosen group structures. Finite carriers can be represented by finite index types without affecting the group data.",
+    "nonvacuity": "The class of finite nonsolvable groups contains A5. The denominator is positive, and the image of the proportion is bounded above by one.",
+    "preparer": "site-publication-e0a30cda4c43f743b90ca521270c6a9e5f83992d",
+    "reviewer": "site-review-mJSKyFQkgkLL2IWZzFvZHhzgxmn1yAHZ1cjZMJ9bK1g",
+    "source_sha256": "43756cc99464e41a9bbc25d22a7698dbbff4f17285f5e2e90268a91e272989f5",
+    "target_digest": "4d71c5038539d80bda9996c57d87f2ef50f9bdeee96a57d4e5281f74a68e7104"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ryan McCulloch",
+      "Lee Tae Young"
+    ],
+    "locator": "§6, Question 6.1(4), first sentence, p. 29. The classification question is posed in §2, Question 2.4(3), p. 4.",
+    "path": "README.md",
+    "prior_credit": "McCulloch and Lee establish $\\epsilon_1^*=1/60$ and $\\epsilon_2^*=4/15$ in Proposition 2.5(4)–(5). The proof of Theorem 1.2 gives $\\epsilon_4^*=\\rho_4(S_5)=7/15$. Proposition 2.5(1) gives $\\epsilon_k^*=1$ whenever a finite nonsolvable group has exponent dividing $k$.",
+    "revision": "e0a30cda4c43f743b90ca521270c6a9e5f83992d",
+    "sha256": "43756cc99464e41a9bbc25d22a7698dbbff4f17285f5e2e90268a91e272989f5"
+  },
+  "source_digest": "43756cc99464e41a9bbc25d22a7698dbbff4f17285f5e2e90268a91e272989f5",
+  "sources": {
+    "README.md": {
+      "sha256": "43756cc99464e41a9bbc25d22a7698dbbff4f17285f5e2e90268a91e272989f5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The proportion of elements of a finite group whose order divides `k`. -/\ndef mccullochLeeDividingOrderProportion (k : ℕ) (G : Type) [Group G] : ℝ :=\n  (Nat.card {g : G // orderOf g ∣ k} : ℝ) / (Nat.card G : ℝ)\n\n/-- McCulloch and Lee's Question 6.1(4), first sentence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G ∧\n        ∀ (H : Type) (groupH : Group H),\n          letI := groupH\n          Finite H → ¬ Group.IsSolvable H →\n            mccullochLeeDividingOrderProportion k H ≤\n              mccullochLeeDividingOrderProportion k G\n",
+    "state": "preparing",
+    "target_digest": "4d71c5038539d80bda9996c57d87f2ef50f9bdeee96a57d4e5281f74a68e7104"
+  },
+  "target_id": "proposition"
+}

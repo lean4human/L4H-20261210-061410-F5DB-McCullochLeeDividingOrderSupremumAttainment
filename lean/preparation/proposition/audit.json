@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard excludes zero and includes one. Proposition 2.5(4) explicitly computes the attained value at one.",
+      "clause": "positive-integer-parameter",
+      "conclusion": "For each admissible k the following group existence and comparison obligations must both hold.",
+      "definitions": "Positive integers in the source correspond to natural numbers with the strict inequality 0 < k.",
+      "dependencies": "The parameter uses the natural numbers and their strict order as imported by Mathlib.",
+      "hypotheses": "The positivity guard is the only restriction on the integer parameter in the first sentence of Question 6.1(4).",
+      "nonvacuity": "The admissible parameter range contains one and every larger natural number, including the cases computed in the paper.",
+      "quantifiers": "The universal quantifier ranges over natural numbers satisfying 0 < k and precedes the choice of group.",
+      "scope_and_credit": "The positive domain follows Question 2.4 on page 4 and the explicit cases in McCulloch and Lee’s Proposition 2.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite groups with solvable structure lie outside the candidate class, including the trivial group.",
+      "clause": "existence-of-a-maximizing-group",
+      "conclusion": "The proposition requires an actual group in the comparison class that meets the ensuing universal bound.",
+      "definitions": "Finite G expresses finiteness of the underlying type, and the locally installed Group instance determines solvability.",
+      "dependencies": "The witness uses Mathlib Group, Finite and Group.IsSolvable with the explicitly chosen group instance.",
+      "hypotheses": "The witness itself must simultaneously be finite and nonsolvable, as required by the domain of the maximum.",
+      "nonvacuity": "The alternating group A5 is finite and nonsolvable, so there are admissible candidates for each k.",
+      "quantifiers": "After k is fixed, the existential quantifier chooses both a carrier G and its group structure.",
+      "scope_and_credit": "The maximum in McCulloch and Lee’s Definition 2.1 is over all finite nonsolvable groups, with no monolithic condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted, in particular when the competitor is the witnessing group itself.",
+      "clause": "all-finite-nonsolvable-competitors",
+      "conclusion": "Each eligible H must satisfy the comparison to the already chosen G for the same integer k.",
+      "definitions": "H uses the same finiteness and nonsolvability predicates as G, applied to its own group structure.",
+      "dependencies": "Finite groups presented on larger universes can be transported to finite index types, preserving orders and cardinalities.",
+      "hypotheses": "The implications restrict eligible competitors to the two stated conditions, finiteness and nonsolvability.",
+      "nonvacuity": "The universal comparison tests the witness itself and includes concrete eligible groups such as A5.",
+      "quantifiers": "Every carrier H and group structure on it is considered after the witnessing G has been fixed.",
+      "scope_and_credit": "The competitor class agrees with the domain of the supremum in McCulloch and Lee’s Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 precisely the identity is counted. For any positive k the numerator contains the identity.",
+      "clause": "dividing-order-proportion",
+      "conclusion": "The helper computes the probability that a uniformly chosen element has order dividing k, matching the displayed ratio.",
+      "definitions": "orderOf g supplies the element order and Nat.card counts the qualifying subtype and the full carrier before real division.",
+      "dependencies": "Mathlib provides orderOf, natural divisibility, Nat.card and the coercions into the real numbers.",
+      "hypotheses": "The target invokes the proportion for finite groups, so both natural cardinalities represent the corresponding finite counts.",
+      "nonvacuity": "A group has an identity, so the chosen finite carrier has positive cardinality and the displayed denominator is positive.",
+      "quantifiers": "The count ranges over all group elements satisfying the order predicate for the given k and group.",
+      "scope_and_credit": "McCulloch and Lee’s Definition 2.1 gives the dividing-order formula for subsets, specialized here to the whole group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Ties are allowed. At k=1 the comparison reduces to bounding reciprocal group sizes by the reciprocal size of the witness.",
+      "clause": "direction-of-the-bound",
+      "conclusion": "The competitor’s value is at most the witness value, giving the upper-bound direction required of a maximum.",
+      "definitions": "Both arguments use the same real-valued dividing-order proportion defined immediately above the target.",
+      "dependencies": "The ordering comes from the real numbers and the two compared terms are values of the same helper.",
+      "hypotheses": "The comparison is conditional on H being finite and nonsolvable, with those same conditions required of the witness G.",
+      "nonvacuity": "The value for any candidate is a real number between zero and one, with one possible for suitable exponents.",
+      "quantifiers": "The same k is used on both sides for each H, with one G available for every such comparison.",
+      "scope_and_credit": "The weak inequality expresses existence of the maximum denoted by epsilon with a superscript star in Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the supremum is one, attainment requires a finite nonsolvable group whose exponent divides the chosen k.",
+      "clause": "supremum-over-the-comparison-class",
+      "conclusion": "The Lean comparison makes the witness value an upper bound on every member of the set that defines the supremum.",
+      "definitions": "The supremum is the least upper bound of the values of the dividing-order proportion in the specified class.",
+      "dependencies": "The real supremum is used in the mathematical reading. The Lean proposition expresses the bound through universal comparison.",
+      "hypotheses": "Finiteness makes each ratio an actual count divided by group size, and nonsolvability identifies the shared domain.",
+      "nonvacuity": "A5 contributes a value for every k, and each group proportion is at most one, so the set is nonempty and bounded above.",
+      "quantifiers": "For fixed k the values in the supremum range over the same finite nonsolvable H as the Lean universal comparison.",
+      "scope_and_credit": "The paper’s Definition 2.1 takes this supremum over all finite nonsolvable groups and distinguishes it from its maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The result at k=1 and the paper’s values at k=2 and k=4 verify particular instances of the universal scope.",
+      "clause": "attainment-of-the-supremum",
+      "conclusion": "The witness gives a member of the set equal to the least upper bound, and an attaining member gives the Lean inequality.",
+      "definitions": "A value attained in the class and bounding the whole class from above is its maximum and equals its supremum.",
+      "dependencies": "The equivalence uses membership of the witness value and the defining upper-bound properties of the real supremum.",
+      "hypotheses": "The witness must belong to the class defining the supremum, so both finiteness and nonsolvability are required.",
+      "nonvacuity": "At each k the class contains A5, while the existence of a maximizing member is the full question under review.",
+      "quantifiers": "For each positive k, there must exist a finite nonsolvable witness G whose value dominates every eligible H.",
+      "scope_and_credit": "McCulloch and Lee ask the all-k question in the first sentence of Question 6.1(4). Its second sentence isolates the supremum-one case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f36ded71b3ed986cbdd2bb3c8cc095c7b18345d0b6ec3dfe6ada7dd95374fbac",
+  "repository": "lean4human/L4H-20261210-061410-F5DB-McCullochLeeDividingOrderSupremumAttainment",
+  "reviewer_operation": "site-review-mJSKyFQkgkLL2IWZzFvZHhzgxmn1yAHZ1cjZMJ9bK1g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All operative parts of Question 6.1(4), first sentence, and Definition 2.1 appear in the frozen problem section. The proposition universally fixes a positive k and then chooses a finite nonsolvable group. It computes the same dividing-order ratio on that group and on every finite nonsolvable competitor, requiring the competitor value to be at most the witness value. Membership and domination give exactly attainment of the stated supremum. The classification in Question 2.4(3) and the supremum-one subquestion have separately recorded coordinates.",
+  "source_digest": "43756cc99464e41a9bbc25d22a7698dbbff4f17285f5e2e90268a91e272989f5",
+  "target_id": "proposition"
+}
