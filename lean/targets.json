@@ -24,6 +24,30 @@
           "value": "上确界的可达性决定了每个给定的阶整除条件下，是否存在一个有限群实现最优比例。"
         }
       },
+      "review": {
+        "boundary_cases": "The condition 0 < k retains k=1, for which Proposition 2.5(4) computes the attained value 1/60. Weak inequality allows ties.",
+        "correspondence": {
+          "conclusion": "For each positive integer a member of the class must attain a value at least as large as the value for every member.",
+          "correspondence": "The existence of the witness and its universal upper-bound property are equivalent to attainment of the supremum defined in the manuscript.",
+          "definitions": "Definition 2.1 on page 3 identifies the dividing-order ratio and takes its supremum and maximum over finite nonsolvable groups.",
+          "hypotheses": "The integer is positive, the maximizing group is finite and nonsolvable, and the comparison ranges over precisely the same class.",
+          "reviewer": "site-review-mJSKyFQkgkLL2IWZzFvZHhzgxmn1yAHZ1cjZMJ9bK1g",
+          "scope": "The target covers the first sentence of Question 6.1(4). Question 2.4(3) asks for the attainment locus, and the second sentence of 6.1(4) isolates the supremum-one case.",
+          "source_statement": "The first sentence of Question 6.1(4) on page 29 asks whether the maximum in Definition 2.1 exists for every positive integer."
+        },
+        "dependencies": "The Lean source imports Mathlib for group solvability, order, cardinality and real arithmetic. The target uses those definitions directly.",
+        "domains": "Both group variables range over carriers with explicitly chosen group structures. Finite carriers can be represented by finite index types without affecting the group data.",
+        "evidence": {
+          "audit_sha256": "7bff65f8558b0e665a00251deb21ad2d437e8f1f50fe98c711f52c27e7d356ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f36ded71b3ed986cbdd2bb3c8cc095c7b18345d0b6ec3dfe6ada7dd95374fbac"
+        },
+        "nonvacuity": "The class of finite nonsolvable groups contains A5. The denominator is positive, and the image of the proportion is bounded above by one.",
+        "preparer": "site-publication-e0a30cda4c43f743b90ca521270c6a9e5f83992d",
+        "reviewer": "site-review-mJSKyFQkgkLL2IWZzFvZHhzgxmn1yAHZ1cjZMJ9bK1g",
+        "source_sha256": "43756cc99464e41a9bbc25d22a7698dbbff4f17285f5e2e90268a91e272989f5",
+        "target_digest": "4d71c5038539d80bda9996c57d87f2ef50f9bdeee96a57d4e5281f74a68e7104"
+      },
       "source": {
         "authors": [
           "Ryan McCulloch",
@@ -35,7 +59,7 @@
         "revision": "e0a30cda4c43f743b90ca521270c6a9e5f83992d",
         "sha256": "43756cc99464e41a9bbc25d22a7698dbbff4f17285f5e2e90268a91e272989f5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4d71c5038539d80bda9996c57d87f2ef50f9bdeee96a57d4e5281f74a68e7104"
     }
   }
