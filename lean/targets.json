@@ -32,11 +32,11 @@
         "locator": "§6, Question 6.1(4), first sentence, p. 29. The classification question is posed in §2, Question 2.4(3), p. 4.",
         "path": "README.md",
         "prior_credit": "McCulloch and Lee establish $\\epsilon_1^*=1/60$ and $\\epsilon_2^*=4/15$ in Proposition 2.5(4)–(5). The proof of Theorem 1.2 gives $\\epsilon_4^*=\\rho_4(S_5)=7/15$. Proposition 2.5(1) gives $\\epsilon_k^*=1$ whenever a finite nonsolvable group has exponent dividing $k$.",
-        "revision": "e0a30cda4c43f743b90ca521270c6a9e5f83992d",
-        "sha256": "43756cc99464e41a9bbc25d22a7698dbbff4f17285f5e2e90268a91e272989f5"
+        "revision": "5d32c5c50dec289e622cba2d1bb94de39e1a4a27",
+        "sha256": "b684ec648d5e54f3dbbe63bebc3a3f68ee0d2c042ae0ba978f620677c7b803b6"
       },
       "state": "preparing",
-      "target_digest": "4d71c5038539d80bda9996c57d87f2ef50f9bdeee96a57d4e5281f74a68e7104"
+      "target_digest": "e253b2c494de7d55a9d738958ff0f6aba154f58c66089ba18d8de42ec273cd07"
     }
   }
 }
