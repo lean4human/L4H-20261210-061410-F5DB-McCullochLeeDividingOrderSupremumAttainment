@@ -1,7 +1,7 @@
 import Mathlib
 
 /-- The proportion of elements of a finite group whose order divides `k`. -/
-def mccullochLeeDividingOrderProportion (k : ℕ) (G : Type) [Group G] : ℝ :=
+noncomputable def mccullochLeeDividingOrderProportion (k : ℕ) (G : Type) [Group G] : ℝ :=
   (Nat.card {g : G // orderOf g ∣ k} : ℝ) / (Nat.card G : ℝ)
 
 /-- McCulloch and Lee's Question 6.1(4), first sentence. -/

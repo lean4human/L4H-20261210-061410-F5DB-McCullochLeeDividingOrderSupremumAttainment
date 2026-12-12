@@ -24,6 +24,20 @@ $$
 
 The paper writes $\epsilon_k^*$ for the maximum of these proportions when it exists.
 
+## Source attribution
+
+Authors: Ryan McCulloch, Lee Tae Young
+
+Location: §6, Question 6.1(4), first sentence, p. 29. The classification question is posed in §2, Question 2.4(3), p. 4.
+
+McCulloch and Lee establish $\epsilon_1^*=1/60$ and $\epsilon_2^*=4/15$ in Proposition 2.5(4)–(5). The proof of Theorem 1.2 gives $\epsilon_4^*=\rho_4(S_5)=7/15$. Proposition 2.5(1) gives $\epsilon_k^*=1$ whenever a finite nonsolvable group has exponent dividing $k$.
+
+Previous manuscript commit: `e0a30cda4c43f743b90ca521270c6a9e5f83992d`
+
+## 中文题面
+
+对每个正整数 $k$，是否存在有限不可解群 $G$，使得每个有限不可解群 $H$ 都满足 $\rho_k(H)\le\rho_k(G)$？等价地，是否对每个 $k\ge 1$ 都有有限不可解群达到 $\epsilon_k$？
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
