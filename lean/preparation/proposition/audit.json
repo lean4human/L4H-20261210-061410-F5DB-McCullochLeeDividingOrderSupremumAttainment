@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k = 1 the numerator is 1. For k = 2 both the identity and involutions are counted.",
+      "clause": "dividing-order-proportion",
+      "conclusion": "The quotient gives the proportion of the whole group under the stated divisibility condition.",
+      "definitions": "orderOf g denotes o(g), and the left operand of ∣ is the element order. Nat.card counts the subtype and the carrier, with both counts cast to ℝ.",
+      "dependencies": "Mathlib provides orderOf and Nat.card. The helper carries the noncomputable modifier and uses real division.",
+      "hypotheses": "The enclosing proposition restricts all uses of the helper to finite nonsolvable groups and positive k.",
+      "nonvacuity": "A group contains its identity, so a finite group has positive cardinality. At positive k the identity lies in the counted subtype.",
+      "quantifiers": "The helper takes a fixed natural k and a group type G. The subtype ranges over every g in G.",
+      "scope_and_credit": "Definition 2.1 names this quantity ρₖ. Proposition 2.5(2) concerns the supremum of the separately defined exact-order proportion. https://arxiv.org/pdf/2602.19340v2#page=3 https://arxiv.org/pdf/2602.19340v2#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 1 is included and k = 0 falls outside the antecedent.",
+      "clause": "positive-integer",
+      "conclusion": "The proposition asks for a witness for each permitted k, allowing the witness to vary with k.",
+      "definitions": "0 < k cuts out the positive part of ℕ and thus represents the positive integers.",
+      "dependencies": "The domain uses the natural-number order.",
+      "hypotheses": "Positivity is a premise of the entire existence claim.",
+      "nonvacuity": "There are positive naturals, with k = 1 a case already resolved in the paper.",
+      "quantifiers": "The outer universal quantifier binds k before the existential group.",
+      "scope_and_credit": "The all-k question is on p. 29. Proposition 2.5(4) supplies the k = 1 boundary case beyond the opening k > 1 wording of Definition 2.1. https://arxiv.org/pdf/2602.19340v2#page=29 https://arxiv.org/pdf/2602.19340v2#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group is solvable. Infinite groups fail the finiteness conjunct.",
+      "clause": "finite-nonsolvable-witness",
+      "conclusion": "An eligible group must satisfy the bound in the remaining conjunct.",
+      "definitions": "letI := groupG supplies the group instance used in Group.IsSolvable G and in the ratio.",
+      "dependencies": "Group, Finite and Group.IsSolvable are available from Mathlib. The pinned solvability file includes Equiv.Perm.not_isSolvable_fin_5.",
+      "hypotheses": "Finite G and ¬ Group.IsSolvable G are conjuncts in the witness predicate, so an ineligible group cannot serve as a witness.",
+      "nonvacuity": "The symmetric group on five letters is an eligible finite group, independently of whether it maximizes at a given k.",
+      "quantifiers": "Both the carrier G and its group law are existentially quantified inside the assertion for k.",
+      "scope_and_credit": "The witness belongs to the family of finite nonsolvable groups in Definition 2.1. The paper gives S₅ as a maximizing witness at k = 4. https://arxiv.org/pdf/2602.19340v2#page=3 https://arxiv.org/pdf/2602.19340v2#page=29",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "H can be G with the same group law. The finite nonsolvable premise excludes infinite and solvable comparison groups.",
+      "clause": "universal-comparison",
+      "conclusion": "Every eligible H has ρₖ(H) ≤ ρₖ(G). The weak inequality permits tied maximizers.",
+      "definitions": "The two ratio calls use the same k, with each group evaluated under its own group law.",
+      "dependencies": "The local group instance for H supplies its element orders and Group.IsSolvable H. The inequality is the real order.",
+      "hypotheses": "Only finite nonsolvable H are required to satisfy the inequality. The witness G already satisfies those two conditions.",
+      "nonvacuity": "For each eligible G the comparison includes G itself and applies to S₅ as another available representative of the family.",
+      "quantifiers": "The universal quantifier over H and its group law is inside the predicate of the chosen G.",
+      "scope_and_credit": "The universal bound ranges over precisely the group family used to define εₖ*. https://arxiv.org/pdf/2602.19340v2#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a finite nonsolvable group's exponent divides k, every element contributes and 1 is attained. The paper also gives the attained k = 1, 2 and 4 values.",
+      "clause": "supremum-attainment",
+      "conclusion": "The witness has ratio εₖ, and a group attaining εₖ conversely satisfies the Lean comparison condition.",
+      "definitions": "A member of a nonempty, bounded-above set equals its supremum exactly when it is a greatest member. Here the set consists of the eligible groups' ratios.",
+      "dependencies": "The equivalence uses the real least-upper-bound property in the interpretation of the Lean inequality.",
+      "hypotheses": "Finiteness, nonsolvability and positivity in the Lean proposition are the conditions on the family and the index.",
+      "nonvacuity": "S₅ shows the family is nonempty, and the ratios lie in [0, 1]. Hence the paper's supremum exists as a real number at every k in the target.",
+      "quantifiers": "For every positive k, there must be a group whose ratio bounds all eligible groups at that k.",
+      "scope_and_credit": "This is the first sentence of McCulloch and Lee's Question 6.1(4). In Proposition 2.5(1), proof, the ratio is 1 when the group exponent divides k. https://arxiv.org/pdf/2602.19340v2#page=5 https://arxiv.org/pdf/2602.19340v2#page=29",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Chinese statement expressly includes k ≥ 1 and permits equality in the comparison.",
+      "clause": "chinese-statement",
+      "conclusion": "The Chinese inequality has the same direction, and “达到” states existence of a group realizing the supremum.",
+      "definitions": "The symbols ρₖ and εₖ retain their meanings from the definitions and the Chinese admin assumptions.",
+      "dependencies": "The translation refers to the same ratio helper and quantified proposition.",
+      "hypotheses": "“正整数” and “有限不可解群” agree with the corresponding positivity, finiteness and nonsolvability conditions.",
+      "nonvacuity": "The same finite nonsolvable example S₅ and real upper bound 1 apply to the Chinese statement.",
+      "quantifiers": "“对每个正整数” precedes “是否存在” and “每个有限不可解群”, giving the same ∀ k, ∃ G, ∀ H order.",
+      "scope_and_credit": "The Chinese manuscript and admin text attribute the same universal attainment question to McCulloch and Lee, with the same source scope. https://arxiv.org/pdf/2602.19340v2#page=29",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "052ee2e31871636d1985380bc0caade13bf6294df493c1fb4ad2baeb36481af8",
+  "repository": "lean4human/L4H-20261210-061410-F5DB-McCullochLeeDividingOrderSupremumAttainment",
+  "reviewer_operation": "site-review-tzActErTKds8cBoEytxNOCw4qVI6DJ7Yp4bJDyUWmQU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The pinned arXiv v2 gives the two ratios and the supremum and maximum in Definition 2.1. Question 2.4(3), on p. 4, asks which k admit a maximum. The first sentence of Question 6.1(4), on p. 29, asks whether the maximum exists for all k. Proposition 2.5(4) expressly covers k = 1. The English and Chinese statements express the first sentence through a maximizing group. The universal comparison over the same family implements its complete existence assertion. The second sentence concerning εₖ = 1 is a related special-case question outside the cited first sentence. Proposition 2.5(2) relates the two suprema as literature context, while the registered ratio and attainment statement both use divisibility. The group-theory, research-paper and open-question labels agree with the source and the registration kind. https://arxiv.org/pdf/2602.19340v2#page=3 https://arxiv.org/pdf/2602.19340v2#page=4 https://arxiv.org/pdf/2602.19340v2#page=5 https://arxiv.org/pdf/2602.19340v2#page=29",
+  "source_digest": "b684ec648d5e54f3dbbe63bebc3a3f68ee0d2c042ae0ba978f620677c7b803b6",
+  "target_id": "proposition"
+}

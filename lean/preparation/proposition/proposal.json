@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $o(g)$ for the order of $g$. For a finite nonsolvable group $G$, the proportion of elements whose orders divide $k$ is\n\n$$\n\\rho_k(G)=\\frac{\\bigl|\\{g\\in G\\colon o(g)\\mid k\\}\\bigr|}{|G|}.\n$$",
+      "id": "dividing-order-proportion",
+      "lean_fragment": "noncomputable def mccullochLeeDividingOrderProportion (k : ℕ) (G : Type) [Group G] : ℝ :=\n  (Nat.card {g : G // orderOf g ∣ k} : ℝ) / (Nat.card G : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $k$",
+      "id": "positive-integer",
+      "lean_fragment": "∀ k : ℕ, 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is there a finite nonsolvable group $G$",
+      "id": "finite-nonsolvable-witness",
+      "lean_fragment": "    ∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho_k(H)\\le\\rho_k(G)$ for every finite nonsolvable group $H$",
+      "id": "universal-comparison",
+      "lean_fragment": "        ∀ (H : Type) (groupH : Group H),\n          letI := groupH\n          Finite H → ¬ Group.IsSolvable H →\n            mccullochLeeDividingOrderProportion k H ≤\n              mccullochLeeDividingOrderProportion k G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does a finite nonsolvable group attain $\\epsilon_k$ for every $k\\ge 1$?",
+      "id": "supremum-attainment",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G ∧\n        ∀ (H : Type) (groupH : Group H),\n          letI := groupH\n          Finite H → ¬ Group.IsSolvable H →\n            mccullochLeeDividingOrderProportion k H ≤\n              mccullochLeeDividingOrderProportion k G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $k$，是否存在有限不可解群 $G$，使得每个有限不可解群 $H$ 都满足 $\\rho_k(H)\\le\\rho_k(G)$？等价地，是否对每个 $k\\ge 1$ 都有有限不可解群达到 $\\epsilon_k$？",
+      "id": "chinese-statement",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G ∧\n        ∀ (H : Type) (groupH : Group H),\n          letI := groupH\n          Finite H → ¬ Group.IsSolvable H →\n            mccullochLeeDividingOrderProportion k H ≤\n              mccullochLeeDividingOrderProportion k G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5d32c5c50dec289e622cba2d1bb94de39e1a4a27",
+  "reading": {
+    "en": {
+      "contribution": "A positive answer would give, for each positive k, a finite nonsolvable group realizing the sharp bound. A negative answer would establish that for at least one k every candidate can be exceeded by another finite nonsolvable group.",
+      "credit": "Ryan McCulloch and Lee Tae Young pose Question 6.1, part four. Proposition 2.5 gives the attained proportions one sixtieth and four fifteenths for the first and second positive integers, respectively. The second case uses Yakov Berkovich’s result. Theorem 1.2, part one, gives seven fifteenths for the fourth positive integer, attained by the symmetric group on five letters.",
+      "motivation": "For each fixed positive integer k, the proportions of elements whose orders divide k have a least upper bound across finite nonsolvable groups. Attainment asks whether one such group realizes that bound.",
+      "statement": "For every positive integer $k$, is there a finite nonsolvable group $G$ such that $\\rho_k(H)\\le\\rho_k(G)$ for every finite nonsolvable group $H$? Equivalently, does a finite nonsolvable group attain $\\epsilon_k$ for every $k\\ge 1$?",
+      "title": "McCulloch and Lee’s Question 6.1(4) on attaining the supremum of dividing-order proportions"
+    },
+    "zh": {
+      "contribution": "肯定解答需要证明每个正整数 k 都有有限不可解群实现最优比例。否定解答需要证明至少有一个 k，使任何候选群的比例都能被另一个有限不可解群超过。",
+      "credit": "Ryan McCulloch 与 Lee Tae Young 在问题 6.1 的第四项提出此问。命题 2.5 给出第一个及第二个正整数对应的最大比例，分别为六十分之一和十五分之四。第二种情形用到 Yakov Berkovich 的结果。定理 1.2 的第一项给出第四个正整数对应的比例十五分之七，由五个字母的对称群达到。",
+      "motivation": "固定正整数 k 后，有限不可解群中阶整除 k 的元素比例有上确界。可达性问题问是否有一个这样的群实现该上确界。",
+      "statement": "对每个正整数 $k$，是否存在有限不可解群 $G$，使得每个有限不可解群 $H$ 都满足 $\\rho_k(H)\\le\\rho_k(G)$？等价地，是否对每个 $k\\ge 1$ 都有有限不可解群达到 $\\epsilon_k$？",
+      "title": "McCulloch 与 Lee 问题 6.1(4) 中整除阶比例的上确界能否达到"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061410-F5DB-McCullochLeeDividingOrderSupremumAttainment",
+  "review_scope": {
+    "boundary_cases": "Positivity excludes zero. Definition 2.1 introduces the ratios for k > 1, and Proposition 2.5(4) explicitly treats k = 1 with the same dividing-order formula. For k = 1 the numerator is the identity alone, and A₅ realizes 1/60. https://arxiv.org/pdf/2602.19340v2#page=3 https://arxiv.org/pdf/2602.19340v2#page=5",
+    "correspondence": {
+      "conclusion": "The inequality against every eligible H says the selected G has a greatest ratio and its ratio therefore equals the supremum. Conversely a group realizing the supremum bounds all ratios.",
+      "correspondence": "The English and Chinese statements put the existential group within the quantifier over k. The Lean witness can depend on k, and the universal comparison uses that same k and witness.",
+      "definitions": "The real quotient of the cardinality of the subtype of elements satisfying orderOf g ∣ k by the cardinality of the group gives ρₖ. A greatest member of the set of these ratios is the paper's εₖ* and equals εₖ.",
+      "hypotheses": "The outer implication imposes 0 < k. The witness carries a group structure and satisfies finiteness and nonsolvability as conjuncts. Each comparison group carries a group structure and is required to satisfy both properties before comparison.",
+      "reviewer": "site-review-tzActErTKds8cBoEytxNOCw4qVI6DJ7Yp4bJDyUWmQU",
+      "scope": "The registered group-theory open question from a research paper is the universal attainment question in the first sentence of 6.1(4), as posed in arXiv v2. The second sentence asks about witnesses to the special case of εₖ = 1 and no finite nonsolvable group with exponent dividing k. The classification in 2.4(3) supplies context. The preparing registry at the pinned commit still records the predecessor manuscript and Lean digest. These excerpts and comparisons use the candidate bytes identified by context.json.",
+      "source_statement": "Question 6.1(4), first sentence, asks whether εₖ* exists for all k. Question 2.4(3) asks for the set of indices at which the maximum exists. https://arxiv.org/pdf/2602.19340v2#page=29 https://arxiv.org/pdf/2602.19340v2#page=4"
+    },
+    "dependencies": "The pinned Mathlib supplies orderOf, Nat.card, Finite, real coercions and arithmetic, and Group.IsSolvable. The group structures are installed locally by letI. The previous Target.lean differs solely by the noncomputable modifier added to the ratio definition, which uses the noncomputable orderOf and Nat.card. This was a static review of declarations and exact source bytes.",
+    "domains": "Positive integers are represented by naturals with a positivity premise. A finite group at any universe level transports its group law along an equivalence with Fin of its cardinality. This preserves element orders, cardinalities and solvability, so the two Type binders represent all finite group isomorphism classes.",
+    "nonvacuity": "For every positive k the identity contributes to the numerator. A₅ and S₅ give eligible examples, so the family of ratios is nonempty. All ratios lie in [0, 1] because the denominator is positive and the counted elements form a subset.",
+    "preparer": "site-publication-5d32c5c50dec289e622cba2d1bb94de39e1a4a27",
+    "reviewer": "site-review-tzActErTKds8cBoEytxNOCw4qVI6DJ7Yp4bJDyUWmQU",
+    "source_sha256": "b684ec648d5e54f3dbbe63bebc3a3f68ee0d2c042ae0ba978f620677c7b803b6",
+    "target_digest": "e253b2c494de7d55a9d738958ff0f6aba154f58c66089ba18d8de42ec273cd07"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ryan McCulloch",
+      "Lee Tae Young"
+    ],
+    "locator": "§6, Question 6.1(4), first sentence, p. 29. The classification question is posed in §2, Question 2.4(3), p. 4.",
+    "path": "README.md",
+    "prior_credit": "McCulloch and Lee establish $\\epsilon_1^*=1/60$ and $\\epsilon_2^*=4/15$ in Proposition 2.5(4)–(5). The proof of Theorem 1.2 gives $\\epsilon_4^*=\\rho_4(S_5)=7/15$. Proposition 2.5(1) gives $\\epsilon_k^*=1$ whenever a finite nonsolvable group has exponent dividing $k$.",
+    "revision": "5d32c5c50dec289e622cba2d1bb94de39e1a4a27",
+    "sha256": "b684ec648d5e54f3dbbe63bebc3a3f68ee0d2c042ae0ba978f620677c7b803b6"
+  },
+  "source_digest": "b684ec648d5e54f3dbbe63bebc3a3f68ee0d2c042ae0ba978f620677c7b803b6",
+  "sources": {
+    "README.md": {
+      "sha256": "b684ec648d5e54f3dbbe63bebc3a3f68ee0d2c042ae0ba978f620677c7b803b6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The proportion of elements of a finite group whose order divides `k`. -/\nnoncomputable def mccullochLeeDividingOrderProportion (k : ℕ) (G : Type) [Group G] : ℝ :=\n  (Nat.card {g : G // orderOf g ∣ k} : ℝ) / (Nat.card G : ℝ)\n\n/-- McCulloch and Lee's Question 6.1(4), first sentence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ (G : Type) (groupG : Group G),\n      letI := groupG\n      Finite G ∧ ¬ Group.IsSolvable G ∧\n        ∀ (H : Type) (groupH : Group H),\n          letI := groupH\n          Finite H → ¬ Group.IsSolvable H →\n            mccullochLeeDividingOrderProportion k H ≤\n              mccullochLeeDividingOrderProportion k G\n",
+    "state": "preparing",
+    "target_digest": "e253b2c494de7d55a9d738958ff0f6aba154f58c66089ba18d8de42ec273cd07"
+  },
+  "target_id": "proposition"
+}
